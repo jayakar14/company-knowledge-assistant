@@ -61,7 +61,7 @@ def _chunk(docs: List[Document]) -> List[Document]:
         raise
 
 
-INDEX_NAME = "hnsw_idx"
+INDEX_NAME = "hnsw_idx_or"  # index names are unique per schema; hnsw_idx belongs to the old table
 
 
 def _chunk_ids(chunks: List[Document]) -> List[str]:
