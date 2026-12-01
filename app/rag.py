@@ -10,7 +10,7 @@ from langchain_classic.docstore.document import Document
 from langchain_core .globals import set_llm_cache
 from langchain_redis import RedisSemanticCache
 
-from .utils import get_embeddings, get_vector_store, OPENROUTER_URL, OPENROUTER_API_KEY, LLM_MODEL
+from .utils import get_embeddings, get_vector_store, LM_STUDIO_URL, LM_STUDIO_API_KEY, LLM_MODEL
 
 from langchain_cohere import CohereRerank
 from langchain_classic.retrievers import ContextualCompressionRetriever
@@ -51,7 +51,7 @@ async def _build_chain():
     if REDIS_URL:
         set_llm_cache(RedisSemanticCache(redis_url=REDIS_URL, embeddings=get_embeddings(), distance_threshold=0.02))
 
-    llm = ChatOpenAI(model=LLM_MODEL, base_url=OPENROUTER_URL, api_key=OPENROUTER_API_KEY, temperature=0)
+    llm = ChatOpenAI(model=LLM_MODEL, base_url=LM_STUDIO_URL, api_key=LM_STUDIO_API_KEY, temperature=0)
     doc_chain = create_stuff_documents_chain(llm, PROMPT)
     return create_retrieval_chain(retriever, doc_chain)
 

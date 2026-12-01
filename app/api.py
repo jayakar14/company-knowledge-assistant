@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from .rag import answer_with_docs_async
 from .ingest import run_ingest_async
 
-app = FastAPI(title="Srisai Knowledge Assistant")
+app = FastAPI(title="Company Knowledge Assistant")
 
 # Static frontend
 static_dir = Path(__file__).with_name("static")

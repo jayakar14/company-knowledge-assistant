@@ -1,7 +1,7 @@
 services:
   postgres:
     image: pgvector/pgvector:pg17
-    container_name: ska-db
+    container_name: cka-db
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ska-app
+    container_name: cka-app
     ports:
       - "8000:8000"
     env_file:
