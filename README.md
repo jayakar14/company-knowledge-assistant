@@ -71,3 +71,8 @@ data/            Source documents, grouped by category
 init-db/         Database schema
 seed/            Evaluation questions
 ```
+
+
+![CKA Portal](image.png)
+
+![LM Studio](image-1.png)
