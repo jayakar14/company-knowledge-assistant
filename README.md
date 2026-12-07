@@ -30,6 +30,8 @@ docker compose up -d --build
 
 Then open http://localhost:8000, click ingest to load the documents, and ask a question.
 
+If host port 8000 is in use, set `APP_PORT=8001` in `.env` and open http://localhost:8001 after starting Compose.
+
 Run `docker compose` from this folder. Another copy of the project with the same folder name shares the container names and database volume, and will replace these containers.
 
 ## API

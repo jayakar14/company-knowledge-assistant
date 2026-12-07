@@ -17,7 +17,7 @@ LM_STUDIO_API_KEY = os.getenv("LM_STUDIO_API_KEY", "lm-studio")  # LM Studio ign
 
 # Output size (1024) must match the vector(...) column in init-db/init.sql.
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-qwen3-embedding-0.6b")
-LLM_MODEL = os.getenv("LLM_MODEL", "qwen3-8b")
+LLM_MODEL = os.getenv("LLM_MODEL", "google/gemma-4-e4b")
 
 # Qwen3 embeddings expect an instruction prefix on queries, not on documents.
 QUERY_PREFIX = (

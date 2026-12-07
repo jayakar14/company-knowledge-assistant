@@ -6,8 +6,6 @@ services:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
       interval: 5s
@@ -23,7 +21,7 @@ services:
       dockerfile: Dockerfile
     container_name: cka-app
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-8000}:8000"
     env_file:
       - .env 
     depends_on:
@@ -42,4 +40,3 @@ services:
 
 volumes:
   pgdata:
-  
